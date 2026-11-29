@@ -113,7 +113,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* coleções em destaque */
 .cols{padding-top:clamp(28px,4vw,48px)}
 .cols h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
-.colrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.colrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .colcard{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1.08;border:0;padding:0;cursor:pointer;background:var(--chip);color:#fff;text-align:left}
 .colcard img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .colcard:hover img{transform:scale(1.05)}
@@ -255,7 +255,7 @@ footer p{margin:0;opacity:.85;font-size:15px}
 footer a{text-decoration:none}
 .note{font-size:13px;opacity:.7;margin-top:6px}
 
-@media(max-width:900px){.colrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.colrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){
 .hero{grid-template-columns:1fr}
 .stage{order:-1;justify-self:center;width:72%;max-width:300px;gap:10px}
@@ -268,7 +268,7 @@ dialog{border-radius:22px 22px 0 0;margin:auto auto 0;max-height:94dvh}
 dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 .dlgwrap{max-height:94dvh;overflow:auto}
 }
-@media(max-width:460px){.colrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.colcard span{font-size:14px;padding:22px 8px 8px}.colcard small{font-size:12px}}
+@media(max-width:460px){.colrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.colcard span{font-size:12px;padding:18px 6px 6px}.colcard small{font-size:12px}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
@@ -319,7 +319,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
   <div class="tools" id="tools">
     <label class="search"><span class="sr">Buscar caneca</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Buscar: papai noel, café, flamengo…" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="Buscar: papai noel, flork, café…" autocomplete="off" enterkeyhint="search">
       <button type="button" class="clear" id="qClear" aria-label="Limpar busca" hidden>×</button>
     </label>
     <div class="filters" role="toolbar" aria-label="Filtrar por coleção" id="filters"></div>
@@ -422,7 +422,7 @@ const TYPES = [
   {id:"magica",  nome:"Mágica",             curto:"Mágica",          preco:59.90, bf:49.90, info:"A estampa aparece com bebida quente"}
 ];
 
-const COLS = {natal:"Natal", amor:"Amor", cafe:"Café e humor", times:"Times", diversos:"Diversos", sua:"Faça a sua"};
+const COLS = {natal:"Natal", flork:"Flork", amor:"Amor", cafe:"Café e humor", times:"Times", diversos:"Diversos", sua:"Faça a sua"};
 
 const ITEMS = [
   {col:"amor", img:"img/amor1.jpg", nome:"Amor para a vida toda", desc:"Casalzinho abraçado em tons de rosa e azul. Presente certeiro para namorado ou namorada."},
@@ -547,6 +547,88 @@ const ITEMS = [
   {col:"natal", img:"img/n4-61.jpg", nome:"Lembranças natalinas", desc:"Caneca de Natal com arte completa em volta."},
   {col:"natal", img:"img/n4-62.jpg", nome:"Feliz Natal, pessoa especial", desc:"Caneca de Natal com arte completa em volta."},
   {col:"natal", img:"img/n4-63.jpg", nome:"Três Reis Magos", desc:"Caneca de Natal com arte completa em volta."},
+  {col:"flork", img:"img/flork/p1-01.jpg", nome:"Hoje eu quero tocar o f*da-se", desc:"“Hoje eu quero tocar o foda-se” com o Flork batucando no tambor."},
+  {col:"flork", img:"img/flork/p1-02.jpg", nome:"Eu cuido de você", desc:"“Vamos fazer assim: eu cuido de você, você cuida de mim!!!” com florzinhas coloridas."},
+  {col:"flork", img:"img/flork/p1-03.jpg", nome:"O pouco que sei do amor", desc:"“O pouco que sei do amor aprendi com você…” com casal Flork e balões de coração."},
+  {col:"flork", img:"img/flork/p1-04.jpg", nome:"Tem gente que dá urticária", desc:"“Tem gente que dá urticária na gente…” com o Flork de cara feia."},
+  {col:"flork", img:"img/flork/p1-05.jpg", nome:"Segurança acima de tudo", desc:"“Segurança acima de tudo…” com o Flork de máscara."},
+  {col:"flork", img:"img/flork/p1-06.jpg", nome:"Não te largo e não te empresto", desc:"“Não te largo, não te largo e não te empresto…” com o Flork agarradinho."},
+  {col:"flork", img:"img/flork/p1-07.jpg", nome:"Eu te amo, mas você é um c* de chatice", desc:"“Eu te amo… mas você é um cu de chatice…” com o Flork fazendo ok."},
+  {col:"flork", img:"img/flork/p1-08.jpg", nome:"Chá bem dado", desc:"“Meu olhar com vontade de tomar um chá bem dado…” com o Flork apaixonado."},
+  {col:"flork", img:"img/flork/p1-09.jpg", nome:"Tira toda minha paciência", desc:"“Você às vezes tira toda minha paciência, mas te amo” com o Flork e um cérebro."},
+  {col:"flork", img:"img/flork/p1-10.jpg", nome:"Gostosa, sexy e cansada", desc:"“Gostosa, sexy e cansada” com a Flork segurando o sutiã."},
+  {col:"flork", img:"img/flork/p1-11.jpg", nome:"Fome 24 horas por dia", desc:"“Pareço normal, mas sinto fome 24 horas por dia” com o Flork e o chocolate."},
+  {col:"flork", img:"img/flork/p1-12.jpg", nome:"Paz, amor e positividade", desc:"“Você só transmite paz, amor e positividade para minha vida” com balões de coração."},
+  {col:"flork", img:"img/flork/p1-13.jpg", nome:"Te amo do tamanho da dificuldade", desc:"“Te amo do tamanho da dificuldade que você é!!” com coraçõezinhos."},
+  {col:"flork", img:"img/flork/p1-14.jpg", nome:"Resolver as coisas com paciência", desc:"“Adoro resolver as coisas com PACIÊNCIA” e o Flork com o taco da paciência."},
+  {col:"flork", img:"img/flork/p1-15.jpg", nome:"Nem todo mundo tem bom gosto", desc:"“Não gosta de mim? Que pena! Nem todo mundo tem bom gosto.”"},
+  {col:"flork", img:"img/flork/p1-16.jpg", nome:"Pra quem não gosta de mim", desc:"“Pra quem não gosta de mim, sinto informar: esse ano tem mais.” Flork de florzinha."},
+  {col:"flork", img:"img/flork/p1-17.jpg", nome:"Se conselho fosse bom", desc:"“Se conselho fosse bom eu não dava, vendia!!” com o Flork tomando café."},
+  {col:"flork", img:"img/flork/p1-18.jpg", nome:"Sou bipolar", desc:"“Sou bipolar… às vezes acordo linda, às vezes maravilhosa!!” com chuva de corações."},
+  {col:"flork", img:"img/flork/p1-19.jpg", nome:"Uso a ironia", desc:"“Uso a ironia porque não posso usar a metralhadora…”"},
+  {col:"flork", img:"img/flork/p1-20.jpg", nome:"Que seja dinheiro", desc:"“Se for jogar algo na minha cara, que seja dinheiro” com o Flork ostentação."},
+  {col:"flork", img:"img/flork/p1-21.jpg", nome:"Tenha um bom dia ou f*da-se", desc:"“Tenha um bom dia ou foda-se” com o Flork mostrando o dedo."},
+  {col:"flork", img:"img/flork/p1-22.jpg", nome:"Xícara de cuida da sua vida", desc:"“Que tal uma boa xícara de cuida da sua vida?” com o Flork de cartola."},
+  {col:"flork", img:"img/flork/p1-23.jpg", nome:"Sofrer na academia", desc:"“Se for para sofrer, que seja na academia, onde a dor traz resultados.” Flork de luva de boxe."},
+  {col:"flork", img:"img/flork/p1-24.jpg", nome:"Ontem eu não me importava", desc:"“Ontem eu não me importava. Hoje estou igual ontem…”"},
+  {col:"flork", img:"img/flork/p1-25.jpg", nome:"Quem inventou a seriedade", desc:"“Quem inventou a seriedade só podia estar de brincadeira…”"},
+  {col:"flork", img:"img/flork/p1-26.jpg", nome:"100% da minha paciência", desc:"“Você atingiu 100% da minha paciência. Amanhã a gente conversa…”"},
+  {col:"flork", img:"img/flork/p1-27.jpg", nome:"Calma, ainda não acordei", desc:"“Calma… ainda não acordei” com o Flork de touca e ursinho."},
+  {col:"flork", img:"img/flork/p1-28.jpg", nome:"Tanta falsidade", desc:"“É tanta falsidade que às vezes penso que estou no Paraguai…”"},
+  {col:"flork", img:"img/flork/p1-29.jpg", nome:"Eu guardo nomes", desc:"“Eu não guardo mágoas nem rancor. Guardo NOMES…” com o Flork e a frigideira."},
+  {col:"flork", img:"img/flork/p1-30.jpg", nome:"Minhas amigas mandam print", desc:"“O que meus olhos não veem, minhas amigas mandam print…”"},
+  {col:"flork", img:"img/flork/p1-31.jpg", nome:"Lembra quando pedi sua opinião?", desc:"“Lembra quando eu pedi sua opinião??? Nem eu!!!!”"},
+  {col:"flork", img:"img/flork/p1-32.jpg", nome:"Brota na minha casa", desc:"“Brota na minha casa, vou te dar um chá bem DADO…”"},
+  {col:"flork", img:"img/flork/p1-33.jpg", nome:"Ainda estou dormindo", desc:"“Pode não parecer, mas ainda estou DORMINDO…” com o Flork e o café."},
+  {col:"flork", img:"img/flork/p1-34.jpg", nome:"Te respondi por telepatia", desc:"“Juro que não te deixei no vácuo, te respondi por TELEPATIA…”"},
+  {col:"flork", img:"img/flork/p1-35.jpg", nome:"Hoje é segunda", desc:"“Uma história de terror em 3 palavras: HOJE É SEGUNDA!!”"},
+  {col:"flork", img:"img/flork/p1-36.jpg", nome:"Livrai-me de todo mal", desc:"“Livrai-me de todo mal… amado, olhado. AMÉM…”"},
+  {col:"flork", img:"img/flork/p1-37.jpg", nome:"Te amo mais que chocolate", desc:"“Te amo mais que chocolate…” com o Flork lambuzado."},
+  {col:"flork", img:"img/flork/p1-38.jpg", nome:"A esperança é a última que morre", desc:"“A esperança é a última que morre e a minha paciência É A PRIMEIRA…”"},
+  {col:"flork", img:"img/flork/p1-39.jpg", nome:"O amor é o bolo inteiro", desc:"“Paixão é a cobertura, mas o amor é o BOLO INTEIRO…” com casal Flork."},
+  {col:"flork", img:"img/flork/p1-40.jpg", nome:"Amar é compartilhar a pipoca", desc:"“Amar é compartilhar sua PIPOCA…” com casal Flork."},
+  {col:"flork", img:"img/flork/p1-41.jpg", nome:"Eu cuido do meu coração", desc:"“Enquanto cuidam da minha vida, eu cuido do meu CORAÇÃO…” com o Flork e um coração."},
+  {col:"flork", img:"img/flork/p1-42.jpg", nome:"Vamos amar o próximo", desc:"“Vamos amar o próximo…” de um lado e “Porque o anterior não deu certo” do outro."},
+  {col:"flork", img:"img/flork/p1-43.jpg", nome:"Perdoar é divino", desc:"“Perdoar é DIVINO…” de um lado e “Mas mandar se f*der é libertador…” do outro."},
+  {col:"flork", img:"img/flork/p1-44.jpg", nome:"Receba as flores que lhe dou", desc:"“Receba as flores que lhe dou…” e do outro lado a resposta malcriada do Flork."},
+  {col:"flork", img:"img/flork/p1-45.jpg", nome:"Tenho que ter muita paciência", desc:"“Tenho que ter muita paciência, paciê… paci… pa…” e o Flork perdendo a linha do outro lado."},
+  {col:"flork", img:"img/flork/p1-46.jpg", nome:"Amai o próximo", desc:"“Amai o próximo como a ti mesmo…” e “Mas tem uns que dá vontade de…” do outro lado."},
+  {col:"flork", img:"img/flork/p1-47.jpg", nome:"Vai tomar café ou…", desc:"“Vai tomar… [ ] café [X] no c*” com o Flork fazendo ok."},
+  {col:"flork", img:"img/flork/p1-48.jpg", nome:"Plena tomando chá verde", desc:"“PLENA tomando chá verde” e “Depois de ter comido até o reboco da parede” do outro lado."},
+  {col:"flork", img:"img/flork/p1-49.jpg", nome:"Paciência é meu segundo nome (SEM)", desc:"“Paciência é meu segundo nome, o primeiro é SEM…” com o Flork empurrando o outro do penhasco."},
+  {col:"flork", img:"img/flork/p1-50.jpg", nome:"Plena tomando chá de camomila", desc:"“PLENA tomando chá de camomila” e “Depois de ter comido até o reboco da parede” do outro lado."},
+  {col:"flork", img:"img/flork/p1-51.jpg", nome:"Tudo passa, menos sua chatice", desc:"“TUDO PASSA…” de um lado e “Menos sua CHATICE…” do outro, com casal Flork."},
+  {col:"flork", img:"img/flork/p1-52.jpg", nome:"Cadê o café?", desc:"“CADÊ O CAFÉ…” de um lado e “Não tem café??” do outro, com o Flork bravo."},
+  {col:"flork", img:"img/flork/p1-53.jpg", nome:"Não gosto de pessoas matinais", desc:"“Não gosto de pessoas matinais… nem de manhã… nem de pessoas…”"},
+  {col:"flork", img:"img/flork/p1-54.jpg", nome:"Fala sério, namoral", desc:"“Fala sério… namoral, sinceramente, sem condições” com o Flork jogado."},
+  {col:"flork", img:"img/flork/p1-55.jpg", nome:"Meu ovo", desc:"“MEU OVO” com o Flork equilibrando um ovo na cabeça."},
+  {col:"flork", img:"img/flork/p2-01.jpg", nome:"Aguentei mais um ano no Brasil", desc:"“Aguentei mais um ano no Brasil” com o Flork chorando na bandeira. Humor para qualquer aniversário."},
+  {col:"flork", img:"img/flork/p2-02.jpg", nome:"Piranha desde 1996", desc:"“Piranha desde 1996” com florzinhas. O ano dá pra trocar pelo da aniversariante."},
+  {col:"flork", img:"img/flork/p2-03.jpg", nome:"Pareço fofa e sou mesmo", desc:"“Pareço fofa, e sou mesmo” com flores e o Flork segurando uma florzinha."},
+  {col:"flork", img:"img/flork/p2-04.jpg", nome:"Decepcionista", desc:"“Decepcionista” com a Flork de lacinho no balcão. Para a recepcionista com humor."},
+  {col:"flork", img:"img/flork/p2-05.jpg", nome:"Casa comigo", desc:"“Casa comigo e para de me enrolar” com o Flork fazendo coração."},
+  {col:"flork", img:"img/flork/p2-06.jpg", nome:"Desculpa esse meu jeito (te amo)", desc:"“Desculpa esse meu jeito… mas foi você que começou! Te amo” com coraçõezinhos."},
+  {col:"flork", img:"img/flork/p2-07.jpg", nome:"Feliz bastante tempo", desc:"“Feliz bastante tempo de muita coisa” com casal Flork abraçado. Serve para namoro e casamento."},
+  {col:"flork", img:"img/flork/p2-08.jpg", nome:"Entrego, confio, dou uma surtada", desc:"“Entrego, confio, dou uma surtada e agradeço” com arco-íris."},
+  {col:"flork", img:"img/flork/p2-09.jpg", nome:"Há 24 anos fazendo merda", desc:"“Há 24 anos fazendo merda” com o Flork de óculos escuros. A idade dá pra trocar."},
+  {col:"flork", img:"img/flork/p2-10.jpg", nome:"Bodas de sei lá o quê", desc:"“Bodas de sei lá o quê” com casal Flork abraçado e coraçõezinhos. Para aniversário de namoro ou casamento."},
+  {col:"flork", img:"img/flork/p2-11.jpg", nome:"Eu te amo, mas às vezes (dedos)", desc:"“Eu te amo, mas às vezes dá vontade de:” e a mãozinha do Flork pronta pra beliscar."},
+  {col:"flork", img:"img/flork/p2-12.jpg", nome:"Eu te amo, mas às vezes (enforcar)", desc:"“Eu te amo, mas às vezes dá vontade de:” com o Flork sorrindo e segurando o outro pelo pescoço."},
+  {col:"flork", img:"img/flork/p2-13.jpg", nome:"Gostosa desde 97", desc:"“Gostosa desde 97” com o Flork de chapeuzinho e bolo. O ano dá pra trocar."},
+  {col:"flork", img:"img/flork/p2-14.jpg", nome:"Carência de vitamina VC", desc:"“Meu médico disse que estou com carência de vitamina VC” com coraçõezinhos."},
+  {col:"flork", img:"img/flork/p2-16.jpg", nome:"Instalando minha paciência", desc:"“Por favor aguarde, instalando minha paciência” e “Error: não foi possível”. Para a mesa do trabalho."},
+  {col:"flork", img:"img/flork/p3-01.jpg", nome:"Vá se lascar", desc:"“Vai tomar… café ou no furico?” de um lado e o Flork bravo com “Vá se lascar…” do outro."},
+  {col:"flork", img:"img/flork/p3-02.jpg", nome:"Sempre ao teu lado", desc:"Casal Flork de mãos dadas com balões de coração e “Um verdadeiro amor está com você nos altos e nos baixos”."},
+  {col:"flork", img:"img/flork/p3-03.jpg", nome:"Mulher de fases", desc:"Listras rosa com as fases da mulher: um amorzinho, emotiva e mais. Para a amiga que vai se reconhecer."},
+  {col:"flork", img:"img/flork/p3-04.jpg", nome:"Paciência é meu segundo nome", desc:"“Paciência é meu segundo nome, o primeiro é SEM”. Fundo verde com o Flork tomando cafezinho."},
+  {col:"flork", img:"img/flork/p3-05.jpg", nome:"Te amo sem nem te conhecer (lilás)", desc:"“Eu te amo tanto sem nem te conhecer” com o Flork apaixonado em fundo lilás."},
+  {col:"flork", img:"img/flork/p3-06.jpg", nome:"Excesso de gostosura", desc:"“Isso aqui não é gordura… é excesso de gostosura! Kkkk”. Fundo rosinha."},
+  {col:"flork", img:"img/flork/p3-07.jpg", nome:"Plena tomando chá de hibisco", desc:"“Plena tomando chá de hibisco depois de ter comido como se não houvesse o amanhã”."},
+  {col:"flork", img:"img/flork/p3-08.jpg", nome:"Te amo sem nem te conhecer (bolinhas)", desc:"“Eu te amo tanto sem nem te conhecer” com corações e bolinhas coloridas."},
+  {col:"flork", img:"img/flork/p3-09.jpg", nome:"Você não está sozinho", desc:"Abraço do Flork com “Você não está sozinho…” dos dois lados. Presente de carinho."},
+  {col:"flork", img:"img/flork/p3-10.jpg", nome:"É sobre isso e tá tudo bem", desc:"“É sobre isso… e tá tudo bem!” de um lado e “Você não está sozinho…” do outro."},
+  {col:"flork", img:"img/flork/p3-11.jpg", nome:"Vaza", desc:"“Mas eu não tenho um minuto de paz…” e o Flork bravo mandando “Vaza…”."},
+  {col:"flork", img:"img/flork/p3-12.jpg", nome:"Desculpa esse meu jeito", desc:"“Desculpa esse meu jeito… mas foi você quem começou, te amo…”. Flork com buquê de flores."},
   {col:"sua", own:true, nome:"Sua foto, nome ou frase", desc:"Manda a foto, o nome ou a frase que você quer e a gente monta a arte para você aprovar antes."}
 ];
 /* Artes do topo (o carrossel de arrastar). O nome tem que ser igual ao do catálogo. */
@@ -608,7 +690,7 @@ $("waFloat").addEventListener("click", () => track("WhatsApp - botão flutuante 
 const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2200); };
 
 /* ====== COLEÇÕES ====== */
-const COVER = {natal:"img/n4-20.jpg", amor:"img/amor1.jpg", cafe:"img/cafe1.jpg", times:"img/times/flamengo-1.jpg", diversos:"img/div-06.jpg"};
+const COVER = {natal:"img/n4-20.jpg", flork:"img/flork/p1-27.jpg", amor:"img/amor1.jpg", cafe:"img/cafe1.jpg", times:"img/times/flamengo-1.jpg", diversos:"img/div-06.jpg"};
 $("colrow").innerHTML = ORDER.map(k => `<button type="button" class="colcard${k === DESTAQUE ? " natal" : ""}" data-go="${k}">${k === "sua" ? `<div class="own-bg">${ownArt}</div>` : `<img src="${thumb(COVER[k] || LIST.find(x => x.col === k).img || LIST.find(x => x.col === k).imgs[0])}" alt="" loading="lazy" width="480" height="428">`}<span>${esc(COLS[k])}<small>${k === "sua" ? "Com a sua foto" : `${counts[k]} ${counts[k] > 1 ? "modelos" : "modelo"}`}</small></span></button>`).join("");
 
 /* ====== CATÁLOGO ====== */
